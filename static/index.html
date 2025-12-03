@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RAG Soru-Cevap Botu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        color-scheme: dark light;
+        --bg: #050816;
+        --bg-elevated: #0b1120;
+        --accent: #6366f1;
+        --accent-soft: rgba(99, 102, 241, 0.12);
+        --border: #1e293b;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --danger: #f97373;
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          sans-serif;
+        background: radial-gradient(circle at top, #1d2448, #050816 45%);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+      }
+
+      .app-shell {
+        flex: 1;
+        max-width: 1100px;
+        padding: 32px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .title-block h1 {
+        margin: 0;
+        font-size: 1.9rem;
+        letter-spacing: -0.03em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .pill {
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--accent-soft);
+        background: rgba(15, 23, 42, 0.9);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+        max-width: 520px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .tag-row span {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.15);
+      }
+
+      .badge-hint {
+        font-size: 0.75rem;
+        color: var(--muted);
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px dashed rgba(148, 163, 184, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .main-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.1fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      @media (max-width: 860px) {
+        .main-card {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .panel {
+        background: linear-gradient(
+            135deg,
+            rgba(148, 163, 184, 0.12),
+            rgba(15, 23, 42, 0.96)
+          ),
+          radial-gradient(circle at top left, rgba(129, 140, 248, 0.08), transparent);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.9);
+        padding: 18px 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+
+      .panel-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #cbd5f5;
+      }
+
+      .panel-subtitle {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      label {
+        font-size: 0.78rem;
+        color: #9ca3af;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 90px;
+        max-height: 200px;
+        padding: 10px 11px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.95);
+        color: var(--text);
+        font-size: 0.9rem;
+        outline: none;
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.85);
+      }
+
+      textarea:focus {
+        border-color: rgba(129, 140, 248, 0.9);
+        box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.6),
+          0 0 30px rgba(79, 70, 229, 0.35);
+      }
+
+      .controls-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .left-controls,
+      .right-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        font-size: 0.75rem;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        color: var(--muted);
+      }
+
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.76rem;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .switch input {
+        display: none;
+      }
+
+      .switch-pill {
+        width: 30px;
+        height: 16px;
+        border-radius: 999px;
+        background: rgba(30, 64, 175, 0.7);
+        position: relative;
+        border: 1px solid rgba(96, 165, 250, 0.5);
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+      }
+
+      .switch-thumb {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        position: absolute;
+        top: 1px;
+        left: 1px;
+        transition: transform 0.16s ease-out;
+      }
+
+      .switch input:checked + .switch-pill .switch-thumb {
+        transform: translateX(13px);
+      }
+
+      .number-input {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+
+      .number-input input {
+        width: 38px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        background: radial-gradient(circle at top, #818cf8, #4f46e5);
+        color: white;
+        box-shadow: 0 14px 45px rgba(79, 70, 229, 0.6);
+        transition: transform 0.08s ease-out, box-shadow 0.08s ease-out,
+          filter 0.08s ease-out, opacity 0.12s ease-out;
+      }
+
+      button span.icon {
+        font-size: 1rem;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+        box-shadow: none;
+        filter: grayscale(0.3);
+      }
+
+      button:not(:disabled):active {
+        transform: translateY(1px) scale(0.99);
+        box-shadow: 0 10px 32px rgba(79, 70, 229, 0.8);
+      }
+
+      .status-line {
+        font-size: 0.75rem;
+        color: var(--muted);
+        min-height: 1.1em;
+      }
+
+      .status-line.error {
+        color: var(--danger);
+      }
+
+      .answer-card {
+        flex: 1;
+        border-radius: var(--radius-lg);
+        background: radial-gradient(circle at top left, #1d283a, #020617 52%);
+        border: 1px solid rgba(30, 64, 175, 0.5);
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.95);
+        padding: 16px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 180px;
+        max-height: 420px;
+        overflow: hidden;
+      }
+
+      .answer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .answer-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #c7d2fe;
+      }
+
+      .answer-meta {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .answer-body {
+        flex: 1;
+        margin-top: 4px;
+        padding: 10px 11px;
+        border-radius: var(--radius-md);
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(51, 65, 85, 0.9);
+        font-size: 0.9rem;
+        line-height: 1.55;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+
+      .placeholder {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .sources {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(51, 65, 85, 0.95);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .sources-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgba(148, 163, 184, 0.9);
+      }
+
+      .source-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 140px;
+        overflow: auto;
+        font-size: 0.78rem;
+      }
+
+      .source-item {
+        padding: 6px 7px;
+        border-radius: var(--radius-sm);
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(51, 65, 85, 0.85);
+      }
+
+      .source-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 3px;
+      }
+
+      .source-name {
+        font-size: 0.78rem;
+        color: #e5e7eb;
+      }
+
+      .source-score {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .source-text {
+        font-size: 0.78rem;
+        color: rgba(209, 213, 219, 0.95);
+        max-height: 58px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .footer {
+        font-size: 0.75rem;
+        color: rgba(148, 163, 184, 0.8);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="header">
+        <div class="title-block">
+          <div class="pill">RAG QA · HF Modelleri · Lokal</div>
+          <h1>
+            Soru-Cevap Asistanı
+          </h1>
+          <p class="subtitle">
+            TXT / PDF dokümanlarınızı indeksleyip, sorgularınıza bağlama dayalı,
+            kaynak gösteren cevaplar üretir.
+          </p>
+          <div class="tag-row">
+            <span>Embeddings + FAISS</span>
+            <span>Opsiyonel Cross-Encoder Rerank</span>
+            <span>TinyLlama Chat LLM</span>
+          </div>
+        </div>
+        <div class="badge-hint">
+          <span>💡</span>
+          <span>Önce <code>python -m app.ingest</code> ile indeks oluştur.</span>
+        </div>
+      </header>
+
+      <section class="main-card">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Soru</div>
+              <div class="panel-subtitle">
+                Doğal dilde bir soru yazın, sistem ilgili parçaları bulup cevap üretsin.
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="query">Soru</label>
+            <textarea
+              id="query"
+              placeholder="Örn: Bu dokümanlarda RAG mimarisi nasıl açıklanıyor?"
+            ></textarea>
+          </div>
+          <div class="controls-row">
+            <div class="left-controls">
+              <label class="switch">
+                <input id="useRerank" type="checkbox" checked />
+                <span class="switch-pill">
+                  <span class="switch-thumb"></span>
+                </span>
+                <span>Cross-Encoder Rerank</span>
+              </label>
+
+              <div class="number-input">
+                <span>Top&nbsp;K</span>
+                <input
+                  id="topK"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="5"
+                />
+              </div>
+
+              <div class="chip">
+                İndeks: <span id="indexHint">Hazır varsayılır</span>
+              </div>
+            </div>
+            <div class="right-controls">
+              <button id="askBtn">
+                <span class="icon">⚡</span>
+                <span>Cevapla</span>
+              </button>
+            </div>
+          </div>
+          <div id="status" class="status-line"></div>
+        </div>
+
+        <div class="answer-card">
+          <div class="answer-header">
+            <div>
+              <div class="answer-title">Cevap</div>
+              <div class="answer-meta" id="answerMeta">
+                Henüz bir soru sorulmadı.
+              </div>
+            </div>
+          </div>
+          <div class="answer-body" id="answerBody">
+            <div class="placeholder">
+              Soru yazıp <strong>Cevapla</strong> butonuna tıkladığınızda,
+              burada bağlama dayalı cevap görünecek.
+            </div>
+          </div>
+          <div class="sources">
+            <div class="sources-title">Kullanılan Kaynak Parçalar</div>
+            <div class="source-list" id="sourcesList">
+              <div class="placeholder">
+                İlgili TXT / PDF parçaları burada listelenecek.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span
+          >Backend: FastAPI · Embeddings: all-MiniLM-L6-v2 · LLM: TinyLlama Chat</span
+        >
+        <span>İndeksleme komutu: <code>python -m app.ingest</code></span>
+      </footer>
+    </div>
+
+    <script>
+      const askBtn = document.getElementById("askBtn");
+      const queryEl = document.getElementById("query");
+      const useRerankEl = document.getElementById("useRerank");
+      const topKEl = document.getElementById("topK");
+      const statusEl = document.getElementById("status");
+      const answerBodyEl = document.getElementById("answerBody");
+      const answerMetaEl = document.getElementById("answerMeta");
+      const sourcesListEl = document.getElementById("sourcesList");
+
+      function setLoading(isLoading) {
+        askBtn.disabled = isLoading;
+        statusEl.classList.toggle("error", false);
+        if (isLoading) {
+          statusEl.textContent =
+            "Sorgu işleniyor... (retrieval + opsiyonel rerank + LLM)";
+        } else {
+          statusEl.textContent = "";
+        }
+      }
+
+      function showError(msg) {
+        statusEl.classList.add("error");
+        statusEl.textContent = msg;
+      }
+
+      function renderResult(data) {
+        const answer = data.answer || "(Cevap üretilemedi.)";
+        answerBodyEl.textContent = answer;
+
+        const chunks = Array.isArray(data.chunks) ? data.chunks : [];
+        if (!chunks.length) {
+          answerMetaEl.textContent = "Hiç kaynak parça bulunamadı.";
+          sourcesListEl.innerHTML =
+            '<div class="placeholder">Eşleşen kaynak parça yok.</div>';
+          return;
+        }
+
+        answerMetaEl.textContent = `Kullanılan parça sayısı: ${chunks.length}`;
+
+        sourcesListEl.innerHTML = "";
+        chunks.forEach((c, idx) => {
+          const div = document.createElement("div");
+          div.className = "source-item";
+          const score =
+            typeof c.score === "number" ? c.score.toFixed(3) : "—";
+          const safeSource = (c.source || "bilinmiyor").toString();
+          const shortSource =
+            safeSource.length > 55
+              ? "…" + safeSource.slice(-55)
+              : safeSource;
+          div.innerHTML = `
+            <div class="source-header">
+              <div class="source-name">[#${idx + 1}] ${shortSource}</div>
+              <div class="source-score">Skor: ${score}</div>
+            </div>
+            <div class="source-text">${(c.text || "")
+              .toString()
+              .slice(0, 280)}${(c.text || "").length > 280 ? "…" : ""}</div>
+          `;
+          sourcesListEl.appendChild(div);
+        });
+      }
+
+      async function sendQuery() {
+        const query = queryEl.value.trim();
+        if (!query) {
+          showError("Lütfen önce bir soru yazın.");
+          return;
+        }
+
+        let topK = parseInt(topKEl.value, 10);
+        if (isNaN(topK) || topK <= 0) topK = 5;
+
+        const body = {
+          query,
+          top_k: topK,
+          use_rerank: useRerankEl.checked,
+        };
+
+        setLoading(true);
+        try {
+          const res = await fetch("/api/ask", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(body),
+          });
+          if (!res.ok) {
+            const txt = await res.text();
+            throw new Error(`HTTP ${res.status}: ${txt || "Hata"}`);
+          }
+          const data = await res.json();
+          renderResult(data);
+        } catch (err) {
+          console.error(err);
+          showError(
+            "İstek sırasında bir hata oluştu. Konsolu kontrol edebilirsiniz."
+          );
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      askBtn.addEventListener("click", () => {
+        sendQuery();
+      });
+
+      queryEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          sendQuery();
+        }
+      });
+    </script>
+  </body>
+  </html>
+
+

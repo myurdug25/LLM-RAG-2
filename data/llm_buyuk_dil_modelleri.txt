@@ -1,0 +1,105 @@
+Büyük Dil Modelleri (Large Language Models - LLM)
+
+LLM Nedir?
+
+Büyük dil modelleri (LLM), milyarlarca parametre içeren ve büyük metin veri setleri üzerinde eğitilmiş yapay zeka modelleridir. İnsan dilini anlama ve üretme konusunda olağanüstü yeteneklere sahiptirler.
+
+LLM'in Özellikleri:
+
+- Çok büyük model boyutları (milyarlarca parametre)
+- Geniş eğitim veri setleri
+- Çok çeşitli görevlerde kullanılabilme
+- İnsan benzeri metin üretimi
+- Bağlam anlama yeteneği
+
+Popüler LLM Modelleri:
+
+1. GPT Serisi (OpenAI):
+   - GPT-3: 175 milyar parametre
+   - GPT-4: Çok modlu model
+   - ChatGPT: Konuşma odaklı versiyon
+
+2. BERT (Google):
+   - Çift yönlü kodlayıcı
+   - Anlama odaklı
+   - Fine-tuning için popüler
+
+3. T5 (Google):
+   - Text-to-Text Transfer Transformer
+   - Her görevi metin üretimine dönüştürür
+
+4. LLaMA (Meta):
+   - Açık kaynak LLM
+   - Farklı boyutlarda versiyonlar
+   - Araştırma ve geliştirme için kullanılır
+
+5. Claude (Anthropic):
+   - Güvenlik odaklı tasarım
+   - Uzun bağlam penceresi
+   - Etik AI vurgusu
+
+LLM Kullanım Senaryoları:
+
+- Metin üretimi: Makale, hikaye, kod yazma
+- Soru-cevap: Bilgi arama ve cevaplama
+- Çeviri: Diller arası çeviri
+- Özetleme: Uzun metinleri özetleme
+- Sınıflandırma: Metin kategorilendirme
+- Kodlama: Programlama asistanı
+
+LLM'in Sınırlamaları:
+
+- Hallucination: Yanlış bilgi üretme
+- Bağlam penceresi sınırları
+- Eğitim verisi tarihine bağlılık
+- Hesaplama maliyeti
+- Enerji tüketimi
+
+LLM Optimizasyon Teknikleri:
+
+- Quantization: Model boyutunu küçültme
+- Pruning: Gereksiz parametreleri kaldırma
+- Distillation: Küçük modellere bilgi aktarma
+- Fine-tuning: Özel görevler için ayarlama
+- Prompt Engineering: Etkili prompt tasarımı
+
+RAG ile LLM:
+
+RAG (Retrieval-Augmented Generation), LLM'in sınırlamalarını aşmak için geliştirilmiştir:
+
+- Güncel bilgilere erişim sağlar
+- Yanlış bilgi riskini azaltır
+- Kaynak gösterimi yapar
+- Özel dokümanlardan bilgi çeker
+
+LLM Eğitimi:
+
+1. Pre-training: Büyük metin veri setlerinde eğitim
+2. Fine-tuning: Özel görevler için ayarlama
+3. Reinforcement Learning: İnsan geri bildirimiyle öğrenme
+4. Prompt Tuning: Prompt'larla model davranışını değiştirme
+
+LLM Etik ve Güvenlik:
+
+- Veri gizliliği
+- Telif hakkı sorunları
+- Algoritmik önyargı
+- Kötüye kullanım riski
+- Şeffaflık ve açıklanabilirlik
+
+LLM Geleceği:
+
+- Daha büyük ve güçlü modeller
+- Çok modlu yetenekler (metin, görüntü, ses)
+- Daha verimli ve hızlı modeller
+- Kişiselleştirilmiş AI asistanları
+- Gerçek zamanlı öğrenme
+
+LLM Araçları ve Framework'ler:
+
+- Hugging Face Transformers: Popüler LLM kütüphanesi
+- LangChain: LLM uygulamaları için framework
+- OpenAI API: GPT modellerine erişim
+- Anthropic API: Claude modellerine erişim
+- LlamaIndex: RAG uygulamaları için araç
+

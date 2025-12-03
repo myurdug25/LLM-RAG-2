@@ -1,0 +1,36 @@
+RAG (Retrieval-Augmented Generation) Nedir?
+
+RAG, Retrieval-Augmented Generation'ın kısaltmasıdır. Bu teknoloji, büyük dil modellerini (LLM) harici bilgi kaynaklarıyla birleştiren bir yapay zeka yaklaşımıdır.
+
+RAG Sisteminin Çalışma Prensibi:
+
+1. Retrieval (Alma): Kullanıcının sorusu geldiğinde, sistem önce ilgili dokümanları veya bilgi parçalarını arar. Bu işlem genellikle embedding benzerliği kullanılarak yapılır.
+
+2. Augmentation (Zenginleştirme): Bulunan bilgi parçaları, kullanıcı sorusuyla birleştirilerek LLM'e bağlam olarak verilir.
+
+3. Generation (Üretim): LLM, bu zenginleştirilmiş bağlamı kullanarak daha doğru ve güncel cevaplar üretir.
+
+RAG'in Avantajları:
+
+- LLM'in eğitim verilerindeki bilgilerle sınırlı kalmaz
+- Güncel bilgilere erişebilir
+- Kaynak gösterimi yapabilir
+- Yanlış bilgi üretme (hallucination) riskini azaltır
+- Özel dokümanlardan bilgi çekebilir
+
+RAG Kullanım Alanları:
+
+- Soru-cevap sistemleri
+- Müşteri destek chatbotları
+- İç dokümantasyon arama sistemleri
+- Akademik araştırma asistanları
+- Yasal doküman analizi
+
+RAG Mimarisi:
+
+RAG sistemleri genellikle şu bileşenlerden oluşur:
+- Embedding modeli (metinleri vektörlere dönüştürür)
+- Vektör veritabanı (FAISS, Pinecone, Weaviate gibi)
+- Reranker (opsiyonel, daha iyi sıralama için)
+- LLM (cevap üretimi için)
+

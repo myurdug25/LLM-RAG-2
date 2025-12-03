@@ -1,0 +1,75 @@
+Embedding ve Vektör Temsilleri
+
+Embedding Nedir?
+
+Embedding, metin, görüntü veya diğer veri türlerini sayısal vektörlere dönüştürme işlemidir. Bu vektörler, benzer içeriklerin birbirine yakın olmasını sağlayan matematiksel temsillerdir.
+
+Embedding'in Amacı:
+
+- Metinleri makine öğrenmesi modellerinin anlayabileceği forma dönüştürmek
+- Anlamsal benzerliği matematiksel uzaklıkla ölçmek
+- Bilgi arama ve retrieval sistemlerinde kullanmak
+- Öneri sistemleri ve sınıflandırma görevlerinde kullanmak
+
+Embedding Nasıl Çalışır?
+
+1. Tokenizasyon: Metin kelimelere veya alt kelimelere bölünür
+2. Vektörleştirme: Her token bir sayısal vektöre dönüştürülür
+3. Öğrenme: Model, benzer kelimelerin benzer vektörlere sahip olmasını öğrenir
+4. Toplama: Tüm token vektörleri birleştirilerek doküman vektörü oluşturulur
+
+Embedding Modelleri:
+
+- Word2Vec: Kelime bazlı embedding
+- GloVe: Global vektör temsilleri
+- BERT: Bağlam duyarlı embedding
+- Sentence-BERT: Cümle seviyesi embedding
+- Universal Sentence Encoder: Çok dilli embedding
+
+Vektör Benzerliği:
+
+- Kosinüs Benzerliği: İki vektör arasındaki açıyı ölçer
+- Öklid Uzaklığı: İki vektör arasındaki düz çizgi mesafesi
+- Nokta Çarpımı: Vektörlerin çarpımı
+
+FAISS (Facebook AI Similarity Search):
+
+FAISS, büyük ölçekli vektör araması için optimize edilmiş bir kütüphanedir.
+
+FAISS Özellikleri:
+
+- Hızlı benzerlik araması
+- Milyonlarca vektörü indeksleme
+- CPU ve GPU desteği
+- Farklı indeks türleri (Flat, IVF, HNSW)
+
+FAISS Kullanım Alanları:
+
+- RAG sistemlerinde doküman araması
+- Görüntü benzerlik araması
+- Öneri sistemleri
+- Anomali tespiti
+
+Vektör Veritabanları:
+
+- FAISS: Facebook'un açık kaynak çözümü
+- Pinecone: Bulut tabanlı vektör veritabanı
+- Weaviate: GraphQL destekli vektör veritabanı
+- Milvus: Dağıtık vektör veritabanı
+- Qdrant: Yüksek performanslı vektör arama motoru
+
+Embedding Kalitesi:
+
+- Boyut: Genellikle 128-768 arası
+- Eğitim verisi: Daha fazla veri, daha iyi embedding
+- Fine-tuning: Özel görevler için ayarlama
+- Çok dillilik: Farklı dilleri destekleme
+
+Embedding Uygulamaları:
+
+- Semantik arama: Anlam bazlı arama
+- Benzerlik tespiti: Benzer içerik bulma
+- Kümeleme: Benzer öğeleri gruplama
+- Öneri sistemleri: Kullanıcı tercihlerine göre öneri
+- Metin sınıflandırma: Kategori belirleme
+

@@ -1,0 +1,75 @@
+Yapay Zeka (Artificial Intelligence) - Genel Bakış
+
+Yapay Zeka Tanımı:
+
+Yapay zeka (AI), makinelerin insan benzeri zeka görevlerini gerçekleştirmesini sağlayan teknolojidir. Öğrenme, muhakeme, algılama ve karar verme gibi yetenekleri içerir.
+
+Yapay Zeka Seviyeleri:
+
+1. Dar AI (Narrow AI):
+   - Belirli bir görev için tasarlanmış AI
+   - Örnekler: Yüz tanıma, dil çevirisi, satranç oyunu
+   - Günümüzdeki çoğu AI sistemi bu kategoridedir
+
+2. Genel AI (General AI):
+   - İnsan seviyesinde genel zeka
+   - Henüz tam olarak gerçekleştirilememiştir
+   - Teorik olarak herhangi bir görevi yapabilir
+
+3. Süper AI (Superintelligence):
+   - İnsan zekasını aşan AI
+   - Fütüristik bir kavram
+   - Etik ve güvenlik endişeleri taşır
+
+Yapay Zeka Alt Dalları:
+
+- Makine Öğrenmesi: Verilerden öğrenen sistemler
+- Derin Öğrenme: Çok katmanlı sinir ağları
+- Doğal Dil İşleme: İnsan dili anlama ve üretme
+- Bilgisayarlı Görü: Görüntü ve video analizi
+- Robotik: Fiziksel dünyada hareket eden AI
+- Uzman Sistemler: Belirli alanlarda uzmanlaşmış sistemler
+
+Yapay Zeka Tarihçesi:
+
+1950'ler: Turing Testi ve AI kavramının doğuşu
+1956: Dartmouth Konferansı - "Yapay Zeka" teriminin ilk kullanımı
+1980'ler: Uzman sistemlerin yükselişi
+1990'lar: Makine öğrenmesi algoritmalarının gelişimi
+2010'lar: Derin öğrenme devrimi
+2020'ler: Büyük dil modelleri ve ChatGPT dönemi
+
+Modern Yapay Zeka Teknolojileri:
+
+- Büyük Dil Modelleri (LLM): GPT, BERT, T5
+- Görüntü Üretimi: DALL-E, Midjourney, Stable Diffusion
+- Ses İşleme: Speech-to-text, text-to-speech
+- Otonom Sistemler: Kendi kendine giden arabalar
+- Öneri Sistemleri: Netflix, Amazon önerileri
+
+Yapay Zeka Etik ve Güvenlik:
+
+- Veri gizliliği ve güvenlik
+- Algoritmik önyargı (bias)
+- İş kaybı endişeleri
+- Şeffaflık ve açıklanabilirlik
+- AI güvenliği ve kötüye kullanım
+
+Yapay Zeka Geleceği:
+
+- Daha güçlü ve verimli modeller
+- Gerçek zamanlı öğrenme sistemleri
+- İnsan-AI işbirliği
+- Kişiselleştirilmiş AI asistanları
+- Sürdürülebilir ve etik AI geliştirme
+
+Yapay Zeka Kullanım Örnekleri:
+
+- Akıllı telefon asistanları (Siri, Google Assistant)
+- E-posta spam filtreleme
+- Navigasyon sistemleri
+- Çevrimiçi müşteri destek chatbotları
+- Tıbbi görüntü analizi
+- Finansal dolandırıcılık tespiti
+- Kişiselleştirilmiş içerik önerileri
+

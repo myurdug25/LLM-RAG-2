@@ -1,0 +1,70 @@
+Makine Öğrenmesi (Machine Learning) - Kapsamlı Rehber
+
+Makine Öğrenmesi Nedir?
+
+Makine öğrenmesi, bilgisayarların açıkça programlanmadan verilerden öğrenmesini sağlayan yapay zeka alt dalıdır. Sistemler, deneyimlerden öğrenerek performanslarını artırır.
+
+Makine Öğrenmesi Türleri:
+
+1. Supervised Learning (Denetimli Öğrenme):
+   - Etiketli verilerle eğitim yapılır
+   - Örnekler: Sınıflandırma, regresyon
+   - Kullanım alanları: E-posta spam filtreleme, fiyat tahmini
+
+2. Unsupervised Learning (Denetimsiz Öğrenme):
+   - Etiketli veri gerekmez
+   - Örnekler: Kümeleme, boyut azaltma
+   - Kullanım alanları: Müşteri segmentasyonu, anomali tespiti
+
+3. Reinforcement Learning (Pekiştirmeli Öğrenme):
+   - Ödül-ceza mekanizmasıyla öğrenir
+   - Örnekler: Oyun AI'ları, robotik kontrol
+   - Kullanım alanları: Otonom araçlar, oyun stratejileri
+
+Temel Algoritmalar:
+
+- Doğrusal Regresyon: Sürekli değer tahmini için
+- Lojistik Regresyon: İkili sınıflandırma için
+- Karar Ağaçları: Kural tabanlı öğrenme
+- Random Forest: Ensemble yöntemi
+- Support Vector Machines (SVM): Karmaşık sınıflandırma
+- K-Means: Kümeleme algoritması
+- Neural Networks: Derin öğrenme temeli
+
+Makine Öğrenmesi Süreci:
+
+1. Veri Toplama: Ham verilerin toplanması
+2. Veri Ön İşleme: Temizleme, normalizasyon
+3. Özellik Çıkarımı: İlgili özelliklerin seçilmesi
+4. Model Seçimi: Uygun algoritmanın belirlenmesi
+5. Eğitim: Modelin verilerle öğrenmesi
+6. Değerlendirme: Test verileriyle performans ölçümü
+7. Optimizasyon: Hiperparametre ayarları
+8. Dağıtım: Üretim ortamına geçiş
+
+Önemli Kavramlar:
+
+- Overfitting: Modelin eğitim verilerine aşırı uyum sağlaması
+- Underfitting: Modelin verileri yeterince öğrenememesi
+- Cross-Validation: Model performansını doğrulama yöntemi
+- Feature Engineering: Özellik mühendisliği
+- Hyperparameter Tuning: Parametre optimizasyonu
+
+Makine Öğrenmesi Araçları:
+
+- Python: Scikit-learn, Pandas, NumPy
+- TensorFlow: Google'ın derin öğrenme framework'ü
+- PyTorch: Facebook'un derin öğrenme kütüphanesi
+- XGBoost: Gradient boosting kütüphanesi
+- Jupyter Notebooks: Veri analizi ve görselleştirme
+
+Uygulama Alanları:
+
+- Görüntü tanıma ve bilgisayarlı görü
+- Doğal dil işleme (NLP)
+- Öneri sistemleri
+- Finansal tahminleme
+- Sağlık hizmetleri
+- E-ticaret ve pazarlama
+- Otonom sistemler
+
